@@ -100,8 +100,8 @@ def load_fonts():
         "numbers_title": ImageFont.truetype(str(fonts / "serif-bold.ttf"), 20),
         "number": ImageFont.truetype(str(fonts / "serif-bold.ttf"), 23),
         "caption": ImageFont.truetype(str(fonts / "sans-condensed.ttf"), 9),
-        "brief_label": ImageFont.truetype(str(fonts / "sans-condensed-bold.ttf"), 9),
-        "brief_text": ImageFont.truetype(str(fonts / "sans-condensed.ttf"), 9),
+        "brief_label": ImageFont.truetype(str(fonts / "sans-condensed-bold.ttf"), 11),
+        "brief_text": ImageFont.truetype(str(fonts / "sans-condensed.ttf"), 11),
         "footer": ImageFont.truetype(str(fonts / "sans-condensed.ttf"), 12),
     }
 
@@ -218,9 +218,9 @@ def draw_lead(draw, lead, x, y, width, faces, boxes):
 def draw_brief(draw, tag, text, x, y, width, faces, boxes):
     draw.text((x, y), tag, fill=RED if len(tag) > 8 else FOREST, font=faces["brief_label"], anchor="lt")
     lines = wrap(text, faces["brief_text"], width)
-    for i, line in enumerate(lines): draw.text((x, y + 10 + i * 10), line, fill=INK, font=faces["brief_text"], anchor="lt")
-    boxes.append((x, y, x + width, y + 10 + len(lines) * 10, "brief"))
-    return 10 + len(lines) * 10
+    for i, line in enumerate(lines): draw.text((x, y + 12 + i * 12), line, fill=INK, font=faces["brief_text"], anchor="lt")
+    boxes.append((x, y, x + width, y + 12 + len(lines) * 12, "brief"))
+    return 12 + len(lines) * 12
 
 
 def draw_map(draw, x, y, w, h):
@@ -311,7 +311,7 @@ def build_image():
         for tag, text in group:
             by += draw_brief(draw, tag, text, bx, by, bw, faces, boxes) + 2
 
-    footer_y = 935
+    footer_y = 978
     date_check = "DATE CHECK — Everything here happened, or was first reported, on Friday 27 November 2026; disputed claims are attributed to those who made them."
     sources = "Reporting: Dow Jones, BBC, Al Jazeera, Financial Times, Kyiv Post and agency reports of 27 November 2026."
     draw.line((MARGIN, footer_y, right, footer_y), fill=INK, width=1)
